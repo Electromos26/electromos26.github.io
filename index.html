@@ -73,6 +73,22 @@
 
         nav .wrap { height: 68px; }
 
+        .menu-button {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .menu-button svg { width: 20px; height: 20px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .menu-button .close, .menu-button[aria-expanded="true"] .bars { display: none; }
+        .menu-button[aria-expanded="true"] .close { display: inline; }
+
         nav ul {
             position: relative;
             display: flex;
@@ -310,18 +326,16 @@
             display: flex;
             flex-direction: column;
             text-decoration: none;
-            transition: transform 0.15s;
+            transition: transform 0.15s, box-shadow 0.15s;
         }
 
-        .project:hover { transform: translateY(-4px); }
+        .project:hover { transform: scale(1.03); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
+        .project:active { transform: scale(0.98); transition-duration: 0.05s; }
 
-        .project img {
-            width: 100%;
-            aspect-ratio: 315 / 250;
-            object-fit: cover;
-            display: block;
-            background: var(--surface-2);
-        }
+        .project .shot { position: relative; aspect-ratio: 315 / 250; overflow: hidden; background: var(--surface-2); }
+        .project .shot img, .project .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .project .shot video { opacity: 0; transition: opacity 0.25s; }
+        .project .shot video.on { opacity: 1; }
 
         .project .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
         .project h3 { margin: 0; font-size: 19px; }
@@ -388,18 +402,26 @@
             .intro { grid-template-columns: 1fr; gap: 32px; }
             .intro-photo { max-width: none; aspect-ratio: 16 / 10; }
             .cards, .projects, .socials { grid-template-columns: 1fr; }
-            nav ul { display: none; }
+            .menu-button { display: block; }
+            nav ul { display: none; position: absolute; top: calc(100% + 8px); right: 16px; width: 200px; flex-direction: column; padding: 8px; font-size: 16px; border-radius: var(--radius); }
+            nav.open ul { display: flex; }
+            nav ul a { padding: 10px 16px; }
+            nav ul a.active { background: var(--accent-text); }
+            .nav-pill { display: none; }
             header.hero { padding: 48px 0; }
         }
 
-        @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active, .social, .social:hover, .social:active { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active, .social, .social:hover, .social:active, .project:hover, .project:active { transform: none; } }
     </style>
 </head>
 <body>
     <nav>
         <div class="wrap">
             <a class="brand" href="#top">Musse Hidru</a>
-            <ul>
+            <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="close" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <ul id="menu">
                 <li class="nav-pill" aria-hidden="true"></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -418,8 +440,8 @@
                     <p class="role"><span>Game Designer</span> | <span>Gameplay Programmer</span></p>
                     <p class="bio">I've spent over three years building games in Unity and C#. I specialize in gameplay and systems design, with a focus on UX.</p>
                     <div class="buttons">
-                        <a class="btn" href="#projects">See my games</a>
-                        <a class="btn primary" href="Assets/Musse_Hidru_CV.pdf" download>Download CV</a>
+                        <a class="btn primary" href="#projects">See my games</a>
+                        <a class="btn" href="Assets/Musse_Hidru_CV.pdf" download>Download CV</a>
                     </div>
                 </div>
                 <div class="intro-photo"><img src="Assets/img/aboutme.jpg" alt="Presenting Bubble Buddy at a Calgary Game Developers Association event"></div>
@@ -456,7 +478,7 @@
             <h2 class="section-title">Projects</h2>
             <div class="projects">
                 <a class="project" href="https://teamkrakenhunters.itch.io/flashes-of-madness" target="_blank" rel="noopener">
-                    <img src="Assets/img/flashes-of-madness.jpg" alt="Flashes of Madness cover art" loading="lazy">
+                    <div class="shot" data-clip="17.3,25.4"><img src="Assets/img/flashes-of-madness.jpg" alt="Flashes of Madness cover art" loading="lazy"></div>
                     <div class="body">
                         <h3>Flashes of Madness</h3>
                         <p class="meta">Unity · Sep 2024 – Apr 2025</p>
@@ -469,7 +491,7 @@
                     </div>
                 </a>
                 <a class="project" href="https://notperz.itch.io/bubble-buddy" target="_blank" rel="noopener">
-                    <img src="Assets/img/bubble-buddy.jpg" alt="Bubble Buddy cover art" loading="lazy">
+                    <div class="shot" data-clip="56.1,64.6"><img src="Assets/img/bubble-buddy.jpg" alt="Bubble Buddy cover art" loading="lazy"></div>
                     <div class="body">
                         <h3>Bubble Buddy</h3>
                         <p class="meta">Unity · Game jam · Jan 2025</p>
@@ -482,7 +504,7 @@
                     </div>
                 </a>
                 <a class="project" href="https://teamkrakenhunters.itch.io/wavydavy" target="_blank" rel="noopener">
-                    <img src="Assets/img/wavy-davy.jpg" alt="Wavy Davy cover art" loading="lazy">
+                    <div class="shot" data-clip="44,53.9"><img src="Assets/img/wavy-davy.jpg" alt="Wavy Davy cover art" loading="lazy"></div>
                     <div class="body">
                         <h3>Wavy Davy</h3>
                         <p class="meta">Unity · Jul 2024 – Aug 2024</p>
@@ -760,6 +782,71 @@
         document.fonts.ready.then(remeasure);
         measure();
         setActive();
+
+        const nav = document.querySelector("nav");
+        const menuButton = document.querySelector(".menu-button");
+
+        const toggleMenu = open => {
+            nav.classList.toggle("open", open);
+            menuButton.setAttribute("aria-expanded", open);
+        };
+
+        menuButton.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
+        navList.addEventListener("click", event => { if (event.target.closest("a")) toggleMenu(false); });
+        document.addEventListener("click", event => { if (!nav.contains(event.target)) toggleMenu(false); });
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || !nav.classList.contains("open")) return;
+            toggleMenu(false);
+            menuButton.focus();
+        });
+
+        const canHover = window.matchMedia("(hover: hover)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        document.querySelectorAll(".project").forEach(card => {
+            const shot = card.querySelector(".shot");
+            const [clipStart, clipEnd] = shot.dataset.clip.split(",").map(Number);
+            let video = null;
+            let previewing = false;
+
+            const createVideo = () => {
+                video = document.createElement("video");
+                video.muted = true;
+                video.playsInline = true;
+                video.tabIndex = -1;
+                video.setAttribute("aria-hidden", "true");
+                video.src = document.getElementById("reel").src;
+                video.addEventListener("playing", () => video.classList.toggle("on", previewing));
+                shot.append(video);
+            };
+
+            const keepInClip = () => {
+                if (!previewing) return;
+                if (video.currentTime >= clipEnd && !video.seeking) video.currentTime = clipStart;
+                requestAnimationFrame(keepInClip);
+            };
+
+            const startPreview = () => {
+                if (previewing || !canHover.matches || reducedMotion.matches) return;
+                if (!video) createVideo();
+                previewing = true;
+                video.currentTime = clipStart;
+                video.play().catch(() => {});
+                keepInClip();
+            };
+
+            const stopPreview = () => {
+                if (!previewing || card.matches(":hover, :focus-visible")) return;
+                previewing = false;
+                video.classList.remove("on");
+                video.pause();
+            };
+
+            card.addEventListener("mouseenter", startPreview);
+            card.addEventListener("mouseleave", stopPreview);
+            card.addEventListener("focus", () => { if (card.matches(":focus-visible")) startPreview(); });
+            card.addEventListener("blur", stopPreview);
+        });
 
         const emailLink = document.getElementById("email");
         const copiedLabel = emailLink.querySelector(".copied");
