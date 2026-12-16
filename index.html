@@ -34,7 +34,7 @@
 
         * { box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
 
         body {
             margin: 0;
@@ -42,6 +42,7 @@
             color: var(--text);
             font-family: "Lato", system-ui, sans-serif;
             line-height: 1.6;
+            overflow-x: clip;
         }
 
         a { color: inherit; }
@@ -334,8 +335,8 @@
 
         .project .shot { position: relative; aspect-ratio: 315 / 250; overflow: hidden; background: var(--surface-2); }
         .project .shot img, .project .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .project .shot video { opacity: 0; transition: opacity 0.25s; }
-        .project .shot video.on { opacity: 1; }
+        .project .shot .preview { opacity: 0; transition: opacity 0.25s; transform: scale(var(--zoom, 1)); }
+        .project .shot .preview.on { opacity: 1; }
 
         .project .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
         .project h3 { margin: 0; font-size: 19px; }
@@ -343,6 +344,56 @@
         .project p { margin: 0 0 12px; color: var(--body); font-size: 14px; }
         .project ul { margin: 0 0 16px; padding-left: 18px; color: var(--body); font-size: 14px; }
         .project .play { margin-top: auto; color: var(--accent-text); font-weight: 700; font-size: 14px; }
+
+        .carousel { position: relative; --per-view: 3; --gap: 20px; }
+
+        .carousel.ready .projects { grid-template-columns: 100%; touch-action: pan-y; }
+
+        .carousel.ready .project {
+            grid-area: 1 / 1;
+            width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+            translate: calc(var(--slot) * (100% + var(--gap))) 0;
+            opacity: 0;
+            visibility: hidden;
+            filter: grayscale(1);
+            transition: transform 0.15s, box-shadow 0.15s, translate 0.45s ease, opacity 0.45s ease, filter 0.45s ease, visibility 0.45s;
+        }
+
+        .carousel.ready .project.peek { opacity: 0.22; visibility: visible; }
+        .carousel.ready .project.current { opacity: 1; visibility: visible; filter: none; }
+
+        .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+        .carousel-controls[hidden] { display: none; }
+
+        .carousel-dots { display: flex; }
+        .carousel-dots button { padding: 10px 3px; border: 0; background: none; cursor: pointer; }
+        .carousel-dots button::before { content: ""; display: block; width: 18px; height: 8px; border-radius: 4px; background: var(--line); transition: background 0.2s; }
+        .carousel-dots button:hover::before { background: var(--muted); }
+        .carousel-dots button[aria-current]::before { background: var(--text); }
+
+        .carousel-arrow {
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .carousel-arrow svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; opacity: 0.75; transition: opacity 0.15s, transform 0.15s; }
+        .carousel-arrow:hover svg { opacity: 1; transform: scale(1.2); }
+        .carousel-arrow:active svg { transform: scale(0.95); }
+
+        @media (min-width: 1240px) {
+            .carousel-arrow { position: absolute; top: 0; bottom: 52px; align-items: flex-start; padding-top: 116px; width: calc(50vw - 50% - var(--gap)); height: auto; }
+            .carousel-arrow.prev { right: calc(100% + var(--gap)); justify-content: flex-end; padding-right: 8px; }
+            .carousel-arrow.next { left: calc(100% + var(--gap)); justify-content: flex-start; padding-left: 8px; }
+        }
 
         .reel {
             background: var(--surface);
@@ -402,6 +453,10 @@
             .intro { grid-template-columns: 1fr; gap: 32px; }
             .intro-photo { max-width: none; aspect-ratio: 16 / 10; }
             .cards, .projects, .socials { grid-template-columns: 1fr; }
+            .carousel { --per-view: 1; }
+            .carousel-controls { gap: 6px; }
+            .carousel-dots button { padding: 10px 2px; }
+            .carousel-dots button::before { width: 10px; }
             .menu-button { display: block; }
             nav ul { display: none; position: absolute; top: calc(100% + 8px); right: 16px; width: 200px; flex-direction: column; padding: 8px; font-size: 16px; border-radius: var(--radius); }
             nav.open ul { display: flex; }
@@ -411,7 +466,7 @@
             header.hero { padding: 48px 0; }
         }
 
-        @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active, .social, .social:hover, .social:active, .project:hover, .project:active { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active, .social, .social:hover, .social:active, .project:hover, .project:active { transform: none; } .carousel.ready .project, .project .shot .preview { transition: none; } }
     </style>
 </head>
 <body>
@@ -476,46 +531,209 @@
 
         <section id="projects">
             <h2 class="section-title">Projects</h2>
-            <div class="projects">
-                <a class="project" href="https://teamkrakenhunters.itch.io/flashes-of-madness" target="_blank" rel="noopener">
-                    <div class="shot" data-clip="17.3,25.4"><img src="Assets/img/flashes-of-madness.jpg" alt="Flashes of Madness cover art" loading="lazy"></div>
-                    <div class="body">
-                        <h3>Flashes of Madness</h3>
-                        <p class="meta">Unity · Sep 2024 – Apr 2025</p>
-                        <p>First-person horror where you use a flashlight and solve puzzles through tense, atmospheric environments.</p>
-                        <ul>
-                            <li>Designed gameplay loops balancing pacing and tension</li>
-                            <li>Built flashlight mechanics, puzzles, modular scene loading and saves</li>
-                        </ul>
-                        <span class="play">Play on itch.io →</span>
-                    </div>
-                </a>
-                <a class="project" href="https://notperz.itch.io/bubble-buddy" target="_blank" rel="noopener">
-                    <div class="shot" data-clip="56.1,64.6"><img src="Assets/img/bubble-buddy.jpg" alt="Bubble Buddy cover art" loading="lazy"></div>
-                    <div class="body">
-                        <h3>Bubble Buddy</h3>
-                        <p class="meta">Unity · Game jam · Jan 2025</p>
-                        <p>Survive waves of fish as a bubble. Made in 2 weeks for Pirate Software Jam 16 and Global Game Jam.</p>
-                        <ul>
-                            <li>Bubbles are both your weapon and your health: a risk-reward loop</li>
-                            <li>Programmed controls, enemies, animations and leaderboard</li>
-                        </ul>
-                        <span class="play">Play on itch.io →</span>
-                    </div>
-                </a>
-                <a class="project" href="https://teamkrakenhunters.itch.io/wavydavy" target="_blank" rel="noopener">
-                    <div class="shot" data-clip="44,53.9"><img src="Assets/img/wavy-davy.jpg" alt="Wavy Davy cover art" loading="lazy"></div>
-                    <div class="body">
-                        <h3>Wavy Davy</h3>
-                        <p class="meta">Unity · Jul 2024 – Aug 2024</p>
-                        <p>A surfing competition game: build speed, dodge obstacles and land tricks for a high score.</p>
-                        <ul>
-                            <li>Modular arrow-combo system for trick sequences</li>
-                            <li>Multi-track music by phase, plus a leaderboard</li>
-                        </ul>
-                        <span class="play">Play on itch.io →</span>
-                    </div>
-                </a>
+            <div class="carousel">
+                <div class="projects">
+                    <a class="project" href="https://teamkrakenhunters.itch.io/flashes-of-madness" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="17.3,25.4"><img src="Assets/img/flashes-of-madness.jpg" alt="Flashes of Madness cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Flashes of Madness</h3>
+                            <p class="meta">Unity · Sep 2024 – Apr 2025</p>
+                            <p>First-person horror where you use a flashlight and solve puzzles through tense, atmospheric environments.</p>
+                            <ul>
+                                <li>Designed gameplay loops balancing pacing and tension</li>
+                                <li>Built flashlight mechanics, puzzles, modular scene loading and saves</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://notperz.itch.io/bubble-buddy" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="56.1,64.6"><img src="Assets/img/bubble-buddy.jpg" alt="Bubble Buddy cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Bubble Buddy</h3>
+                            <p class="meta">Unity · Game jam · Jan 2025</p>
+                            <p>Survive waves of fish as a bubble. Made in 2 weeks for Pirate Software Jam 16 and Global Game Jam.</p>
+                            <ul>
+                                <li>Bubbles are both your weapon and your health: a risk-reward loop</li>
+                                <li>Programmed controls, enemies, animations and leaderboard</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://teamkrakenhunters.itch.io/wavydavy" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="44,53.9"><img src="Assets/img/wavy-davy.jpg" alt="Wavy Davy cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Wavy Davy</h3>
+                            <p class="meta">Unity · Jul 2024 – Aug 2024</p>
+                            <p>A surfing competition game: build speed, dodge obstacles and land tricks for a high score.</p>
+                            <ul>
+                                <li>Modular arrow-combo system for trick sequences</li>
+                                <li>Multi-track music by phase, plus a leaderboard</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://electromos26.itch.io/vr-stressrelif-shooter" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="92.1,102.3" style="--zoom: 1.28"><img src="Assets/img/vr-stressrelif-shooter.png" alt="VR Stress Relief Shooter cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>VR Stress Relief Shooter</h3>
+                            <p class="meta">VR · Rhythm shooter · Dec 2026</p>
+                            <p>Put on your headset, lock onto the beat and blast corrupt flying robots out of the sky.</p>
+                            <ul>
+                                <li>Rhythm and shooting combined in one combat loop</li>
+                                <li>Built for VR as a singleplayer experience</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://teamkrakenhunters.itch.io/eldorias-enchanted-forest" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="73.7,90.4"><img src="Assets/img/eldorias-enchanted-forest.png" alt="Eldoria's Enchanted Forest cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Eldoria's Enchanted Forest</h3>
+                            <p class="meta">Unity · Roguelike · 7 weeks</p>
+                            <p>Fight corrupted forest creatures with elemental magic and trade their souls for upgrades to defeat the witch.</p>
+                            <ul>
+                                <li>Programmer and UI designer</li>
+                                <li>Electricity stuns, fire burns and ice weakens enemies</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://teamkrakenhunters.itch.io/the-kings-frozen-laugh" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="64.9,73.3"><img src="Assets/img/the-kings-frozen-laugh.png" alt="The King's Frozen Laugh cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>The King's Frozen Laugh</h3>
+                            <p class="meta">Unity · Game jam · Jan 2024</p>
+                            <p>You are a sloth jester who has to keep a polar bear king laughing to hold on to your job at court.</p>
+                            <ul>
+                                <li>Programmer on a team of four</li>
+                                <li>Made for Global Game Jam 2024, theme "Make me laugh"</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://knitestudios.itch.io/stick-it" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="25.7,32.9"><img src="Assets/img/stick-it.png" alt="Stick It cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Stick It</h3>
+                            <p class="meta">Unity · Game jam · 1 week</p>
+                            <p>Sneak or fight your way past the guards and escape the farm with all the food.</p>
+                            <ul>
+                                <li>Programmer on a team of five</li>
+                                <li>Third-person stealth and melee combat</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://knitestudios.itch.io/kaira-the-box" target="_blank" rel="noopener">
+                        <div class="shot" data-clip="33.4,43.3"><img src="Assets/img/kaira-the-box.png" alt="Kaira: The Legend of the Heartstone cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Kaira: The Legend of the Heartstone</h3>
+                            <p class="meta">Platformer · Prototype</p>
+                            <p>Explore, solve puzzles and collect the missing keys as Kaira, the last Weathermancer.</p>
+                            <ul>
+                                <li>Puzzle platforming built around collecting keys</li>
+                                <li>Made with Knite Studios</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://knitestudios.itch.io/gameboy-game" target="_blank" rel="noopener">
+                        <div class="shot" data-gif="Assets/img/gameboy-game-preview.gif"><img src="Assets/img/gameboy-game.png" alt="South Park: PewPew Man cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>South Park: PewPew Man</h3>
+                            <p class="meta">Action shooter · Prototype</p>
+                            <p>A retro pixel-art shooter in the style of a Game Boy game.</p>
+                            <ul>
+                                <li>Game programmer on a team of five</li>
+                                <li>Game Boy style limited color palette</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://teamkrakenhunters.itch.io/devils-office" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/devils-office.png" alt="Devil's Office cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Devil's Office</h3>
+                            <p class="meta">Local multiplayer · PvP</p>
+                            <p>An office in hell for 2 to 4 players: blend in with the workers, finish your tasks and backstab your rivals.</p>
+                            <ul>
+                                <li>Programmer on a team of five</li>
+                                <li>Local play with shared keyboard or gamepads</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://teamkrakenhunters.itch.io/hugh-two-o-against-the-rivians" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/hugh-two-o-against-the-rivians.png" alt="Hugh Two O: The Rivian Threat cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Hugh Two O: The Rivian Threat</h3>
+                            <p class="meta">Unity · Metroidvania · Prototype</p>
+                            <p>Play as an alien made of water and defend the Earth from an invading civilization.</p>
+                            <ul>
+                                <li>Programmer on a team of four</li>
+                                <li>Switch between water, gas and ice states</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://notperz.itch.io/theredbutton" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/theredbutton.png" alt="THE. RED. BUTTON. cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>THE. RED. BUTTON.</h3>
+                            <p class="meta">Unity · Game jam · Prototype</p>
+                            <p>You are an intern with one rule: do whatever it takes to not press the red button.</p>
+                            <ul>
+                                <li>Programmer on a team of four</li>
+                                <li>Minigame scenarios played with only the mouse</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://reneepollet.itch.io/golden-baguette" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/golden-baguette.png" alt="Golden Baguette cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Golden Baguette</h3>
+                            <p class="meta">Unity · Horror · Third-person shooter</p>
+                            <p>Try to escape the mummy with the Golden Baguette.</p>
+                            <ul>
+                                <li>Puzzles solved by finding and using buttons</li>
+                                <li>Flashlight and crouch mechanics</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://knitestudios.itch.io/flappy-shark-webgl" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/flappy-shark-webgl.png" alt="Flappy Shark cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Flappy Shark</h3>
+                            <p class="meta">Unity · Endless runner · WebGL</p>
+                            <p>Steer a shark past sea mines with one button and grab power-ups for a high score.</p>
+                            <ul>
+                                <li>Lead artist</li>
+                                <li>Online leaderboard and adaptive obstacle spawning</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                    <a class="project" href="https://knitestudios.itch.io/dango" target="_blank" rel="noopener">
+                        <div class="shot"><img src="Assets/img/dango.png" alt="Dango cover art" loading="lazy"></div>
+                        <div class="body">
+                            <h3>Dango</h3>
+                            <p class="meta">Puzzle platformer · Prototype</p>
+                            <p>Explore a gravity-free maze world with an adorable puppy.</p>
+                            <ul>
+                                <li>Game programmer on a team of five</li>
+                                <li>Game Boy style pixel art</li>
+                            </ul>
+                            <span class="play">Play on itch.io →</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="carousel-controls" hidden>
+                    <button class="carousel-arrow prev" type="button" aria-label="Previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+                    <div class="carousel-dots"></div>
+                    <button class="carousel-arrow next" type="button" aria-label="More projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+                </div>
             </div>
             <div class="more">
                 <a class="btn" href="https://electromos26.itch.io" target="_blank" rel="noopener">More games on itch.io</a>
@@ -803,14 +1021,103 @@
         const canHover = window.matchMedia("(hover: hover)");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+        const attachGif = (card, shot, source) => {
+            const image = document.createElement("img");
+            image.className = "preview";
+            image.alt = "";
+            const show = () => {
+                if (!canHover.matches || reducedMotion.matches) return;
+                if (!image.isConnected) {
+                    image.src = source;
+                    shot.append(image);
+                }
+                image.decode().then(() => image.classList.toggle("on", card.matches(":hover, :focus-visible"))).catch(() => {});
+            };
+            const hide = () => { if (!card.matches(":hover, :focus-visible")) image.classList.remove("on"); };
+            card.addEventListener("mouseenter", show);
+            card.addEventListener("mouseleave", hide);
+            card.addEventListener("focus", () => { if (card.matches(":focus-visible")) show(); });
+            card.addEventListener("blur", hide);
+        };
+
+        const carousel = document.querySelector(".carousel");
+        const projectGrid = carousel.querySelector(".projects");
+        const projectCards = [...carousel.querySelectorAll(".project")];
+        const dots = carousel.querySelector(".carousel-dots");
+        const singleView = window.matchMedia("(max-width: 860px)");
+        let perView = 3;
+        let pageCount = 1;
+        let currentPage = 0;
+
+        const showPage = page => {
+            currentPage = (page + pageCount) % pageCount;
+            const half = Math.floor(pageCount / 2);
+            projectCards.forEach((card, i) => {
+                const offset = (Math.floor(i / perView) - currentPage + pageCount + half) % pageCount - half;
+                card.style.setProperty("--slot", offset * perView + i % perView);
+                card.classList.toggle("current", offset === 0);
+                card.classList.toggle("peek", Math.abs(offset) === 1);
+                card.inert = offset !== 0;
+            });
+            [...dots.children].forEach((dot, i) => {
+                if (i === currentPage) dot.setAttribute("aria-current", "true");
+                else dot.removeAttribute("aria-current");
+            });
+        };
+
+        const layoutCarousel = () => {
+            const firstVisible = currentPage * perView;
+            perView = singleView.matches ? 1 : 3;
+            pageCount = Math.ceil(projectCards.length / perView);
+            dots.replaceChildren(...Array.from({ length: pageCount }, (_, i) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.setAttribute("aria-label", `Projects page ${i + 1} of ${pageCount}`);
+                dot.addEventListener("click", () => showPage(i));
+                return dot;
+            }));
+            showPage(Math.floor(firstVisible / perView));
+        };
+
+        carousel.querySelector(".prev").addEventListener("click", () => showPage(currentPage - 1));
+        carousel.querySelector(".next").addEventListener("click", () => showPage(currentPage + 1));
+        singleView.addEventListener("change", layoutCarousel);
+
+        let swipeStart = null;
+        projectGrid.addEventListener("touchstart", event => {
+            swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        projectGrid.addEventListener("touchend", event => {
+            if (!swipeStart) return;
+            const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+            const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+            swipeStart = null;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+            showPage(currentPage + (dx < 0 ? 1 : -1));
+        });
+
+        layoutCarousel();
+        carousel.classList.add("ready");
+        carousel.querySelector(".carousel-controls").hidden = false;
+
         document.querySelectorAll(".project").forEach(card => {
             const shot = card.querySelector(".shot");
-            const [clipStart, clipEnd] = shot.dataset.clip.split(",").map(Number);
+            const { clip, gif } = shot.dataset;
+
+            if (gif) {
+                attachGif(card, shot, gif);
+                return;
+            }
+
+            if (!clip) return;
+
+            const [clipStart, clipEnd] = clip.split(",").map(Number);
             let video = null;
             let previewing = false;
 
             const createVideo = () => {
                 video = document.createElement("video");
+                video.className = "preview";
                 video.muted = true;
                 video.playsInline = true;
                 video.tabIndex = -1;
