@@ -390,9 +390,10 @@
         .carousel-arrow:active svg { transform: scale(0.95); }
 
         @media (min-width: 1240px) {
-            .carousel-arrow { position: absolute; top: 0; bottom: 52px; align-items: flex-start; padding-top: 116px; width: calc(50vw - 50% - var(--gap)); height: auto; }
-            .carousel-arrow.prev { right: calc(100% + var(--gap)); justify-content: flex-end; padding-right: 8px; }
-            .carousel-arrow.next { left: calc(100% + var(--gap)); justify-content: flex-start; padding-left: 8px; }
+            .carousel-arrow { position: absolute; top: 0; bottom: 52px; width: calc(50vw - 50% - var(--gap)); height: auto; }
+            .carousel-arrow svg { width: 150px; height: 150px; }
+            .carousel-arrow.prev { right: calc(100% + var(--gap)); justify-content: flex-end; padding-right: clamp(0px, 50vw - 50% - var(--gap) - 150px, 40px); }
+            .carousel-arrow.next { left: calc(100% + var(--gap)); justify-content: flex-start; padding-left: clamp(0px, 50vw - 50% - var(--gap) - 150px, 40px); }
         }
 
         .reel {
