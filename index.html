@@ -121,9 +121,16 @@
         .nav-pill.moving { transform: scaleY(0.84); }
 
         header.hero {
-            padding: 96px 0 72px;
-            text-align: center;
+            padding: 72px 0 56px;
+            background: var(--bg-alt);
+            scroll-margin-top: 100px;
         }
+
+        .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+        .intro-photo { width: 100%; max-width: 380px; justify-self: end; aspect-ratio: 6 / 7; overflow: hidden; border-radius: var(--radius); }
+        .intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; display: block; }
+        .hero .bio { max-width: 560px; color: var(--body); font-size: 17px; margin: 0 0 28px; }
+        .hero .skill-groups { margin-top: 40px; }
 
         .hero h1 {
             font-size: clamp(40px, 8vw, 72px);
@@ -132,7 +139,7 @@
         }
 
         .hero .role {
-            margin: 12px 0 28px;
+            margin: 12px 0 20px;
             color: var(--muted);
             font-size: clamp(16px, 2.5vw, 20px);
         }
@@ -142,7 +149,6 @@
         .buttons {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
             gap: 12px;
         }
 
@@ -157,24 +163,18 @@
             transition: background 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
         }
 
-        .btn:hover { border-color: var(--text); transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
-        .btn:active { transform: translateY(1px) scale(0.97); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); transition-duration: 0.05s; }
+        .btn:hover { border-color: var(--text); transform: scale(1.06); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
+        .btn:active { transform: scale(0.97); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); transition-duration: 0.05s; }
         .btn.primary { background: var(--button); border-color: var(--button); color: #fff; }
         .btn.primary:hover { background: var(--button-hover); border-color: var(--button-hover); }
 
         section { padding: 56px 0; scroll-margin-top: 100px; }
-        section:nth-of-type(odd) { background: var(--bg-alt); box-shadow: 0 0 0 100vmax var(--bg-alt); clip-path: inset(0 -100vmax); }
+        section:nth-of-type(even) { background: var(--bg-alt); box-shadow: 0 0 0 100vmax var(--bg-alt); clip-path: inset(0 -100vmax); }
 
         .section-title {
             font-size: clamp(26px, 4vw, 36px);
             margin: 0 0 32px;
         }
-
-        .about { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-        .about-photo { width: 100%; max-width: 380px; justify-self: end; aspect-ratio: 6 / 7; overflow: hidden; border-radius: var(--radius); }
-        .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; display: block; }
-        .about p { max-width: 720px; color: var(--body); margin: 0 0 16px; }
-        .about .skill-groups { margin-top: 28px; }
 
         .two-col {
             display: grid;
@@ -364,8 +364,8 @@
             transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
         }
 
-        .social:hover { border-color: var(--line); transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
-        .social:active { transform: translateY(1px) scale(0.98); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); transition-duration: 0.05s; }
+        .social:hover { border-color: var(--line); transform: scale(1.03); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
+        .social:active { transform: scale(0.98); box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); transition-duration: 0.05s; }
 
         .social svg { flex: none; width: 32px; height: 32px; }
         .social small { display: block; color: var(--muted); font-size: 12px; }
@@ -385,11 +385,11 @@
             .two-col { grid-template-columns: 1fr; gap: 32px; }
             .studies { justify-self: stretch; }
             .studies .section-title { text-align: left; }
-            .about { grid-template-columns: 1fr; gap: 28px; }
-            .about-photo { order: -1; max-width: none; aspect-ratio: 16 / 10; }
+            .intro { grid-template-columns: 1fr; gap: 32px; }
+            .intro-photo { max-width: none; aspect-ratio: 16 / 10; }
             .cards, .projects, .socials { grid-template-columns: 1fr; }
             nav ul { display: none; }
-            header.hero { padding: 64px 0 48px; }
+            header.hero { padding: 48px 0; }
         }
 
         @media (prefers-reduced-motion: reduce) { .btn, .btn:hover, .btn:active, .social, .social:hover, .social:active { transform: none; } }
@@ -410,51 +410,41 @@
         </div>
     </nav>
 
-    <header class="hero" id="top">
+    <header class="hero" id="about">
         <div class="wrap">
-            <h1>Musse Hidru</h1>
-            <p class="role"><span>Game Designer</span> | <span>Gameplay Programmer</span></p>
-            <div class="buttons">
-                <a class="btn" href="#projects">See my games</a>
-                <a class="btn primary" href="Assets/Musse_Hidru_CV.pdf" download>Download CV</a>
+            <div class="intro">
+                <div>
+                    <h1>Musse Hidru</h1>
+                    <p class="role"><span>Game Designer</span> | <span>Gameplay Programmer</span></p>
+                    <p class="bio">I've spent over three years building games in Unity and C#. I specialize in gameplay and systems design, with a focus on UX.</p>
+                    <div class="buttons">
+                        <a class="btn" href="#projects">See my games</a>
+                        <a class="btn primary" href="Assets/Musse_Hidru_CV.pdf" download>Download CV</a>
+                    </div>
+                </div>
+                <div class="intro-photo"><img src="Assets/img/aboutme.jpg" alt="Presenting Bubble Buddy at a Calgary Game Developers Association event"></div>
+            </div>
+            <div class="skill-groups">
+                <div>
+                    <h3>Systems I've built</h3>
+                    <div class="chips">
+                        <span class="chip">Combat Systems</span>
+                        <span class="chip">Enemy AI &amp; Wave Spawning</span>
+                        <span class="chip">Combo / Input Sequence Systems</span>
+                        <span class="chip">Puzzle Systems</span>
+                        <span class="chip">Rhythm Systems</span>
+                        <span class="chip">VR Interactions</span>
+                        <span class="chip">Local Co-op</span>
+                        <span class="chip">Dialogue Systems</span>
+                        <span class="chip">Save / Load Systems</span>
+                        <span class="chip">Tools &amp; Editor Scripts</span>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
     <main class="wrap">
-        <section id="about">
-            <div class="about">
-                <div>
-                    <h2 class="section-title">About Me</h2>
-                    <p>I'm Musse, a game developer with over three years of experience building games and programming in C# with Unity. I specialize in gameplay and systems design, with a focus on UX, to build immersive and intuitive gameplay.</p>
-                    <p>I combine technical skill with design insight to craft seamless, engaging player experiences, and I love refining mechanics until they feel right in the player's hands.</p>
-                    <div class="skill-groups">
-                        <div>
-                            <h3>Systems I've built</h3>
-                            <div class="chips">
-                                <span class="chip">Combat Systems</span>
-                                <span class="chip">Puzzle Systems</span>
-                                <span class="chip">Enemy AI &amp; Wave Spawning</span>
-                                <span class="chip">Combo / Input Sequence Systems</span>
-                                <span class="chip">Rhythm Systems</span>
-                                <span class="chip">VR Interactions</span>
-                                <span class="chip">Local Co-op</span>
-                                <span class="chip">Flashlight &amp; Lighting Mechanics</span>
-                                <span class="chip">Dialogue Systems</span>
-                                <span class="chip">UI Systems</span>
-                                <span class="chip">Save / Load Systems</span>
-                                <span class="chip">Modular Scene Loading</span>
-                                <span class="chip">Adaptive Music</span>
-                                <span class="chip">2D Animation</span>
-                                <span class="chip">Tools &amp; Editor Scripts</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-photo"><img src="Assets/img/aboutme.jpg" alt="Presenting Bubble Buddy at a Calgary Game Developers Association event"></div>
-            </div>
-        </section>
-
         <section id="demo-reel">
             <h2 class="section-title">Demo Reel</h2>
             <div class="reel">
