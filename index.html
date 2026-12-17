@@ -146,7 +146,7 @@
         .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
         .intro-photo { width: 100%; max-width: 380px; justify-self: end; aspect-ratio: 6 / 7; overflow: hidden; border-radius: var(--radius); }
         .intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; display: block; }
-        .hero .bio { max-width: 560px; color: var(--body); font-size: 17px; margin: 0 0 28px; }
+        .hero .bio { max-width: 560px; color: var(--body); font-size: 17px; margin: 0 0 28px; text-wrap: balance; }
         .hero .skill-groups { margin-top: 40px; }
 
         .hero h1 {
@@ -342,7 +342,6 @@
         .project h3 { margin: 0; font-size: 19px; }
         .project .meta { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
         .project p { margin: 0 0 12px; color: var(--body); font-size: 14px; }
-        .project ul { margin: 0 0 16px; padding-left: 18px; color: var(--body); font-size: 14px; }
         .project .play { margin-top: auto; color: var(--accent-text); font-weight: 700; font-size: 14px; }
 
         .carousel { position: relative; --per-view: 3; --gap: 20px; }
@@ -391,9 +390,9 @@
 
         @media (min-width: 1240px) {
             .carousel-arrow { position: absolute; top: 0; bottom: 52px; width: calc(50vw - 50% - var(--gap)); height: auto; }
-            .carousel-arrow svg { width: 150px; height: 150px; }
-            .carousel-arrow.prev { right: calc(100% + var(--gap)); justify-content: flex-end; padding-right: clamp(0px, 50vw - 50% - var(--gap) - 150px, 40px); }
-            .carousel-arrow.next { left: calc(100% + var(--gap)); justify-content: flex-start; padding-left: clamp(0px, 50vw - 50% - var(--gap) - 150px, 40px); }
+            .carousel-arrow svg { width: 90px; height: 90px; }
+            .carousel-arrow.prev { right: calc(100% + var(--gap)); justify-content: flex-end; padding-right: clamp(0px, 50vw - 50% - var(--gap) - 90px, 40px); }
+            .carousel-arrow.next { left: calc(100% + var(--gap)); justify-content: flex-start; padding-left: clamp(0px, 50vw - 50% - var(--gap) - 90px, 40px); }
         }
 
         .reel {
@@ -408,8 +407,6 @@
             aspect-ratio: 16 / 9;
             background: #000;
         }
-
-        .more { text-align: center; margin-top: 28px; }
 
         .socials {
             display: grid;
@@ -494,7 +491,7 @@
                 <div>
                     <h1>Musse Hidru</h1>
                     <p class="role"><span>Game Designer</span> | <span>Gameplay Programmer</span></p>
-                    <p class="bio">I've spent over three years building games in Unity and C#. I specialize in gameplay and systems design, with a focus on UX.</p>
+                    <p class="bio">I design and program games, with over 15 made so far. My favourite part is tuning a mechanic until it feels great, then building systems that give it depth.</p>
                     <div class="buttons">
                         <a class="btn primary" href="#projects">See my games</a>
                         <a class="btn" href="Assets/Musse_Hidru_CV.pdf" download>Download CV</a>
@@ -538,12 +535,8 @@
                         <div class="shot" data-clip="17.3,25.4"><img src="Assets/img/flashes-of-madness.jpg" alt="Flashes of Madness cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Flashes of Madness</h3>
-                            <p class="meta">Unity · Sep 2024 – Apr 2025</p>
-                            <p>First-person horror where you use a flashlight and solve puzzles through tense, atmospheric environments.</p>
-                            <ul>
-                                <li>Designed gameplay loops balancing pacing and tension</li>
-                                <li>Built flashlight mechanics, puzzles, modular scene loading and saves</li>
-                            </ul>
+                            <p class="meta">First-person horror · 8 months</p>
+                            <p>Explore tense, dark places and solve puzzles with only a flashlight to guide you.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -551,12 +544,8 @@
                         <div class="shot" data-clip="56.1,64.6"><img src="Assets/img/bubble-buddy.jpg" alt="Bubble Buddy cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Bubble Buddy</h3>
-                            <p class="meta">Unity · Game jam · Jan 2025</p>
-                            <p>Survive waves of fish as a bubble. Made in 2 weeks for Pirate Software Jam 16 and Global Game Jam.</p>
-                            <ul>
-                                <li>Bubbles are both your weapon and your health: a risk-reward loop</li>
-                                <li>Programmed controls, enemies, animations and leaderboard</li>
-                            </ul>
+                            <p class="meta">Arena shooter · 2 weeks</p>
+                            <p>Survive waves of fish as a bubble, where every shot costs you health.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -564,12 +553,8 @@
                         <div class="shot" data-clip="44,53.9"><img src="Assets/img/wavy-davy.jpg" alt="Wavy Davy cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Wavy Davy</h3>
-                            <p class="meta">Unity · Jul 2024 – Aug 2024</p>
-                            <p>A surfing competition game: build speed, dodge obstacles and land tricks for a high score.</p>
-                            <ul>
-                                <li>Modular arrow-combo system for trick sequences</li>
-                                <li>Multi-track music by phase, plus a leaderboard</li>
-                            </ul>
+                            <p class="meta">Surfing · 2 months</p>
+                            <p>Build speed, dodge obstacles and land trick combos for a high score.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -577,12 +562,8 @@
                         <div class="shot" data-clip="92.1,102.3" style="--zoom: 1.28"><img src="Assets/img/vr-stressrelif-shooter.png" alt="VR Stress Relief Shooter cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>VR Stress Relief Shooter</h3>
-                            <p class="meta">VR · Rhythm shooter · Dec 2026</p>
-                            <p>Put on your headset, lock onto the beat and blast corrupt flying robots out of the sky.</p>
-                            <ul>
-                                <li>Rhythm and shooting combined in one combat loop</li>
-                                <li>Built for VR as a singleplayer experience</li>
-                            </ul>
+                            <p class="meta">VR rhythm shooter</p>
+                            <p>Lock onto the beat and blast corrupt flying robots out of the sky.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -590,12 +571,8 @@
                         <div class="shot" data-clip="73.7,90.4"><img src="Assets/img/eldorias-enchanted-forest.png" alt="Eldoria's Enchanted Forest cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Eldoria's Enchanted Forest</h3>
-                            <p class="meta">Unity · Roguelike · 7 weeks</p>
-                            <p>Fight corrupted forest creatures with elemental magic and trade their souls for upgrades to defeat the witch.</p>
-                            <ul>
-                                <li>Programmer and UI designer</li>
-                                <li>Electricity stuns, fire burns and ice weakens enemies</li>
-                            </ul>
+                            <p class="meta">Roguelike · 7 weeks</p>
+                            <p>Fight corrupted creatures with elemental magic and trade their souls for upgrades.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -603,12 +580,8 @@
                         <div class="shot" data-clip="64.9,73.3"><img src="Assets/img/the-kings-frozen-laugh.png" alt="The King's Frozen Laugh cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>The King's Frozen Laugh</h3>
-                            <p class="meta">Unity · Game jam · Jan 2024</p>
-                            <p>You are a sloth jester who has to keep a polar bear king laughing to hold on to your job at court.</p>
-                            <ul>
-                                <li>Programmer on a team of four</li>
-                                <li>Made for Global Game Jam 2024, theme "Make me laugh"</li>
-                            </ul>
+                            <p class="meta">Comedy action · Game jam</p>
+                            <p>You're a sloth jester who has to keep a polar bear king laughing to keep your job.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -616,12 +589,8 @@
                         <div class="shot" data-clip="25.7,32.9"><img src="Assets/img/stick-it.png" alt="Stick It cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Stick It</h3>
-                            <p class="meta">Unity · Game jam · 1 week</p>
+                            <p class="meta">Stealth action · 1 week</p>
                             <p>Sneak or fight your way past the guards and escape the farm with all the food.</p>
-                            <ul>
-                                <li>Programmer on a team of five</li>
-                                <li>Third-person stealth and melee combat</li>
-                            </ul>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -629,12 +598,8 @@
                         <div class="shot" data-clip="33.4,43.3"><img src="Assets/img/kaira-the-box.png" alt="Kaira: The Legend of the Heartstone cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Kaira: The Legend of the Heartstone</h3>
-                            <p class="meta">Platformer · Prototype</p>
-                            <p>Explore, solve puzzles and collect the missing keys as Kaira, the last Weathermancer.</p>
-                            <ul>
-                                <li>Puzzle platforming built around collecting keys</li>
-                                <li>Made with Knite Studios</li>
-                            </ul>
+                            <p class="meta">Puzzle platformer</p>
+                            <p>Solve puzzles and collect the missing keys as Kaira, the last Weathermancer.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -642,12 +607,8 @@
                         <div class="shot" data-gif="Assets/img/gameboy-game-preview.gif"><img src="Assets/img/gameboy-game.png" alt="South Park: PewPew Man cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>South Park: PewPew Man</h3>
-                            <p class="meta">Action shooter · Prototype</p>
+                            <p class="meta">Action shooter</p>
                             <p>A retro pixel-art shooter in the style of a Game Boy game.</p>
-                            <ul>
-                                <li>Game programmer on a team of five</li>
-                                <li>Game Boy style limited color palette</li>
-                            </ul>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -655,12 +616,8 @@
                         <div class="shot"><img src="Assets/img/devils-office.png" alt="Devil's Office cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Devil's Office</h3>
-                            <p class="meta">Local multiplayer · PvP</p>
-                            <p>An office in hell for 2 to 4 players: blend in with the workers, finish your tasks and backstab your rivals.</p>
-                            <ul>
-                                <li>Programmer on a team of five</li>
-                                <li>Local play with shared keyboard or gamepads</li>
-                            </ul>
+                            <p class="meta">Local multiplayer PvP · Game jam</p>
+                            <p>Blend in with the workers in hell's office, finish your tasks and backstab your rivals.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -668,12 +625,8 @@
                         <div class="shot"><img src="Assets/img/hugh-two-o-against-the-rivians.png" alt="Hugh Two O: The Rivian Threat cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Hugh Two O: The Rivian Threat</h3>
-                            <p class="meta">Unity · Metroidvania · Prototype</p>
-                            <p>Play as an alien made of water and defend the Earth from an invading civilization.</p>
-                            <ul>
-                                <li>Programmer on a team of four</li>
-                                <li>Switch between water, gas and ice states</li>
-                            </ul>
+                            <p class="meta">Metroidvania</p>
+                            <p>Switch between water, gas and ice as an alien defending Earth from invaders.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -681,12 +634,8 @@
                         <div class="shot"><img src="Assets/img/theredbutton.png" alt="THE. RED. BUTTON. cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>THE. RED. BUTTON.</h3>
-                            <p class="meta">Unity · Game jam · Prototype</p>
-                            <p>You are an intern with one rule: do whatever it takes to not press the red button.</p>
-                            <ul>
-                                <li>Programmer on a team of four</li>
-                                <li>Minigame scenarios played with only the mouse</li>
-                            </ul>
+                            <p class="meta">Minigames · Game jam</p>
+                            <p>You're an intern with one rule: don't press the red button.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -694,12 +643,8 @@
                         <div class="shot"><img src="Assets/img/golden-baguette.png" alt="Golden Baguette cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Golden Baguette</h3>
-                            <p class="meta">Unity · Horror · Third-person shooter</p>
-                            <p>Try to escape the mummy with the Golden Baguette.</p>
-                            <ul>
-                                <li>Puzzles solved by finding and using buttons</li>
-                                <li>Flashlight and crouch mechanics</li>
-                            </ul>
+                            <p class="meta">Horror shooter</p>
+                            <p>Solve puzzles and escape the mummy with the Golden Baguette.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -707,12 +652,8 @@
                         <div class="shot"><img src="Assets/img/flappy-shark-webgl.png" alt="Flappy Shark cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Flappy Shark</h3>
-                            <p class="meta">Unity · Endless runner · WebGL</p>
-                            <p>Steer a shark past sea mines with one button and grab power-ups for a high score.</p>
-                            <ul>
-                                <li>Lead artist</li>
-                                <li>Online leaderboard and adaptive obstacle spawning</li>
-                            </ul>
+                            <p class="meta">Endless runner</p>
+                            <p>Steer a shark past sea mines with one button and grab power-ups.</p>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -720,12 +661,8 @@
                         <div class="shot"><img src="Assets/img/dango.png" alt="Dango cover art" loading="lazy"></div>
                         <div class="body">
                             <h3>Dango</h3>
-                            <p class="meta">Puzzle platformer · Prototype</p>
+                            <p class="meta">Puzzle platformer</p>
                             <p>Explore a gravity-free maze world with an adorable puppy.</p>
-                            <ul>
-                                <li>Game programmer on a team of five</li>
-                                <li>Game Boy style pixel art</li>
-                            </ul>
                             <span class="play">Play on itch.io →</span>
                         </div>
                     </a>
@@ -735,9 +672,6 @@
                     <div class="carousel-dots"></div>
                     <button class="carousel-arrow next" type="button" aria-label="More projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
                 </div>
-            </div>
-            <div class="more">
-                <a class="btn" href="https://electromos26.itch.io" target="_blank" rel="noopener">More games on itch.io</a>
             </div>
         </section>
 
